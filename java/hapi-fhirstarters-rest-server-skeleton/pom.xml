@@ -8,19 +8,36 @@
 
 	<name>HAPI FHIR Sample RESTful Server</name>
 
-	<repositories>
-		<repository>
-			<id>oss-snapshots</id>
-			<snapshots>
-				<enabled>true</enabled>
-			</snapshots>
-			<url>https://oss.sonatype.org/content/repositories/snapshots/</url>
-		</repository>
-	</repositories>
-
 	<properties>
-		<hapifhir_version>7.0.2</hapifhir_version>
+		<hapifhir_version>8.12.1</hapifhir_version>
 	</properties>
+
+	<dependencyManagement>
+		<dependencies>
+			<!-- Override Jackson versions managed by HAPI FHIR (CVE-2026-89407, CVE-2026-89425, CVE-2026-91776, CVE-2026-91777) -->
+			<dependency>
+				<groupId>com.fasterxml.jackson.core</groupId>
+				<artifactId>jackson-core</artifactId>
+				<version>2.21.7</version>
+			</dependency>
+			<dependency>
+				<groupId>com.fasterxml.jackson.core</groupId>
+				<artifactId>jackson-databind</artifactId>
+				<version>2.21.7</version>
+			</dependency>
+			<!-- Jackson 3 pulled in at runtime by elasticsearch-java via hapi-fhir-testpage-overlay -->
+			<dependency>
+				<groupId>tools.jackson.core</groupId>
+				<artifactId>jackson-core</artifactId>
+				<version>3.1.9</version>
+			</dependency>
+			<dependency>
+				<groupId>tools.jackson.core</groupId>
+				<artifactId>jackson-databind</artifactId>
+				<version>3.1.9</version>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
 
 	<dependencies>
 
@@ -78,12 +95,12 @@
       <dependency>
          <groupId>ch.qos.logback</groupId>
          <artifactId>logback-classic</artifactId>
-         <version>1.4.4</version>
+         <version>1.5.38</version>
       </dependency>
       <dependency>
          <groupId>ch.qos.logback</groupId>
          <artifactId>logback-core</artifactId>
-         <version>1.4.4</version>
+         <version>1.5.38</version>
       </dependency>
 
 		<!-- Needed for JEE/Servlet support -->
